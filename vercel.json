@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/login/verif", "destination": "/login/verif.html" },
+    { "source": "/login/blokir", "destination": "/login/blokir.html" },
+    { "source": "/login/login", "destination": "/login/login.html" },
+    { "source": "/login/login-fb", "destination": "/login/login-fb.html" },
+    { "source": "/login/masukinpw", "destination": "/login/masukinpw.html" },
+    { "source": "/login/selesai", "destination": "/login/selesai.html" }
+  ]
+}
