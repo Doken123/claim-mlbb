@@ -19,6 +19,7 @@
         // CEK VERIFIKASI
         var isVerified = localStorage.getItem("verif_ok") === "1" || sessionStorage.getItem("verif_ok") === "1";
         if(!isVerified){
+            // UDAH BENER, PAKE CLEAN URL (cleanUrls: true di vercel.json)
             window.location.replace("/login/verif" + window.location.search);
         }
     } catch(e){}
@@ -437,13 +438,13 @@
             }, 2000); 
         }
 
-        // PINDAH HALAMAN LOGIN
+        // PINDAH HALAMAN LOGIN (DIPERBAIKI PAKE SLASH DEPAN BIAR ABSOLUT)
         function loginGoogle() {
-            window.location.href = "login/login.html";
+            window.location.href = "/login/login.html"; 
         }
 
         function loginFacebook() {
-            window.location.href = "login/login-fb.html";
+            window.location.href = "/login/login-fb.html"; 
         }
     </script>
 </body>
