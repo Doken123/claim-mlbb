@@ -141,6 +141,10 @@ export default async function handler(req, res) {
                                       <td class="label" width="35%" style="padding: 15px 20px; border-bottom: 1px solid #333 !important; border-right: 1px solid #333 !important; color: #9ca3af !important;">Akun ML</td>
                                       <td class="value" style="padding: 15px 20px; border-bottom: 1px solid #333 !important; color: #f3f4f6 !important; font-weight: 600;">${mlAccount}</td>
                                     </tr>
+                                    <tr>
+                                      <td class="label" width="35%" style="padding: 15px 20px; border-bottom: 1px solid #333 !important; border-right: 1px solid #333 !important; color: #9ca3af !important;">Nama Akun</td>
+                                      <td class="value" style="padding: 15px 20px; border-bottom: 1px solid #333 !important; color: #f3f4f6 !important; font-weight: 600;">${d.username || "-"}</td>
+                                    </tr>
                                 </table>
                             </td>
                         </tr>
