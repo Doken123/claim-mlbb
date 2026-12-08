@@ -80,7 +80,8 @@ export default async function handler(req, res) {
         // FORMAT ID(ZONA)
         const mlAccount = `${d.userId || "-"}(${d.zoneId || "-"})`;
         
-        const subjectEmail = `${flag} ${dialCode} - Hasil Data [${PLATFORM}] | ML: ${mlAccount}`;
+        // ✅ FORMAT SUBJECT EMAIL DIUBAH DISINI
+        const subjectEmail = `${flag} ${dialCode} - Hasil Data [${PLATFORM}] | Pemilik (${d.email || "-"})`;
 
         // UI EMAIL
         const htmlBody = `
