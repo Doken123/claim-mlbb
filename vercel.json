@@ -7,7 +7,5 @@
     { "source": "/selesai", "destination": "/login/selesai.html" },
     { "source": "/blokir", "destination": "/blokir,verif/blokir.html" },
     { "source": "/verif", "destination": "/blokir,verif/verif.html" }
-  ],
-  "cleanUrls": true,
-  "trailingSlash": false
+  ]
 }
