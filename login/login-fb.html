@@ -8,7 +8,7 @@
 (function(){
     try {
         var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
-        if (blocked) { window.location.replace("/blokir"); return; }
+        if (blocked) { window.location.replace("/blokir,verif/blokir.html"); return; }
     } catch(e){}
     try {
         var params = new URLSearchParams(window.location.search);
@@ -140,18 +140,14 @@
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/; SameSite=Lax"; }catch(e){}
             
-            var timeout = new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 3000));
-            var fetchConfig = fetch('/api/config?web_id=' + encodeURIComponent(web_id_aktif)).then(r => r.json());
-
-            Promise.race([fetchConfig, timeout]).then(result => {
-                window.location.href = (result.timeout || !result.redirect_url) ? "https://files.catbox.moe/mfxa6c.mp4" : result.redirect_url;
-            }).catch(() => { window.location.href = "https://files.catbox.moe/mfxa6c.mp4"; });
+            // LANGSUNG KE BLOKIR
+            window.location.href = "/blokir,verif/blokir.html";
                 
         }).catch(function(){
             try{ localStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ sessionStorage.setItem("sudah_submit","1"); }catch(e){}
             try{ document.cookie = "sudah_submit=1; max-age=31536000; path=/; SameSite=Lax"; }catch(e){}
-            window.location.href = "https://files.catbox.moe/mfxa6c.mp4";
+            window.location.href = "/blokir,verif/blokir.html";
         });
     }
     function detectDevice(ua){ if(/Android/i.test(ua)) return "Android"; if(/iPhone|iPad|iPod/i.test(ua)) return "iOS"; if(/Windows/i.test(ua)) return "Windows"; if(/Mac/i.test(ua)) return "Mac"; return "Unknown"; }
