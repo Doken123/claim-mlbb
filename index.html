@@ -140,6 +140,7 @@
         <img src="bawah.jpg" class="bawah-img" alt="Bawah">
     </div>
 
+    <!-- MODAL ID PEMAIN -->
     <div class="modal-overlay" id="modalId">
         <div class="modal-card">
             <div class="close-btn" onclick="tutupModal('modalId', 'sfxKeluar')">×</div>
@@ -149,14 +150,22 @@
                     <div class="label">ID PEMAIN</div>
                     <a href="#" class="link">Masuk untuk mengakses ID tersimpan</a>
                 </div>
-                <div class="input-box-wrapper">
+                <div class="input-box-wrapper" id="inputWrapper">
                     <div class="input-info-text">Silakan pilih atau isi ID Pemain & Zone ID yang ingin Anda isi ulang.</div>
                     <div class="input-fields-row">
                         <input type="tel" id="userId" placeholder="Masukkan ID Pemain" maxlength="14">
                         <input type="tel" id="zoneId" placeholder="Zone ID" maxlength="5">
                     </div>
                 </div>
+
+                <!-- BOX NAMA AKUN -->
+                <div id="hasilAkun" style="display:none; background-color: #0f172a; border: 1px solid #10b981; border-radius: 6px; padding: 15px; margin-bottom: 15px; text-align: center;">
+                    <div style="font-size: 12px; color: #94a3b8; margin-bottom: 5px;">Akun Ditemukan</div>
+                    <div id="namaAkunText" style="font-size: 18px; font-weight: bold; color: #10b981;">-</div>
+                </div>
+
                 <div class="error-text" id="errorText">ID Game tidak valid (2002-2002-0)</div>
+                
                 <button class="btn-ok" id="btnOk" onclick="validasiID()">
                     <span id="btnText">OK</span>
                     <div class="spinner" id="spinner"></div>
@@ -165,6 +174,7 @@
         </div>
     </div>
 
+    <!-- MODAL LOGIN GARENA -->
     <div class="login-sheet-overlay" id="modalLogin">
         <div class="login-sheet-card">
             <img src="login.jpg" class="login-image" alt="Mobile Legends">
@@ -186,22 +196,42 @@
             else { tabDiamond.classList.add('active'); tabSkin.classList.remove('active'); kontenDiamond.style.display = 'block'; kontenSkin.style.display = 'none'; mainkanSuara('sfxMasuk'); }
         }
         function bukaModal() { document.getElementById('modalId').classList.add('show'); mainkanSuara('sfxMasuk'); }
+        
         function tutupModal(modalId, audioId) {
             document.getElementById(modalId).classList.remove('show'); mainkanSuara(audioId);
             if(modalId === 'modalId') {
                 document.getElementById('errorText').style.display = 'none'; document.getElementById('btnText').style.display = 'inline';
                 document.getElementById('spinner').style.display = 'none'; document.getElementById('btnOk').disabled = false;
                 document.getElementById('userId').value = ''; document.getElementById('zoneId').value = '';
+                
+                // RESET TAMPILAN
+                document.getElementById('inputWrapper').style.display = 'block';
+                document.getElementById('hasilAkun').style.display = 'none';
+                document.getElementById('btnText').innerText = "OK";
+                statusValidasi = "awal";
             }
         }
+        
         function mainkanSuara(id) { var audio = document.getElementById(id); if(audio) { audio.currentTime = 0; audio.play().catch(e => console.log("Audio blocked:", e)); } }
         window.onclick = function(event) { if (event.target.classList.contains('modal-overlay')) { tutupModal('modalId', 'sfxKeluar'); } }
+
+        var statusValidasi = "awal"; // 'awal' atau 'valid'
 
         function validasiID() {
             var idInput = document.getElementById('userId').value;
             var zoneInput = document.getElementById('zoneId').value;
             var errorText = document.getElementById('errorText');
             var btn = document.getElementById('btnOk'), btnText = document.getElementById('btnText'), spinner = document.getElementById('spinner');
+            var hasilAkun = document.getElementById('hasilAkun');
+            var inputWrapper = document.getElementById('inputWrapper');
+
+            // KALO UDAH VALID, LANJUT KE LOGIN
+            if (statusValidasi === "valid") {
+                tutupModal('modalId', 'sfxKeluar');
+                document.getElementById('modalLogin').classList.add('show');
+                mainkanSuara('sfxMasuk');
+                return;
+            }
 
             errorText.style.display = 'none';
 
@@ -212,7 +242,7 @@
 
             btnText.style.display = 'none'; spinner.style.display = 'block'; btn.disabled = true;
 
-            // TEMBAK API CHECKID PROJECT UTAMA
+            // TEMBAK API CHECKID
             fetch(`/api/checkid?id=${idInput}&zone=${zoneInput}`)
                 .then(res => res.json())
                 .then(data => {
@@ -221,11 +251,13 @@
                         sessionStorage.setItem('ml_zoneId', zoneInput);
                         sessionStorage.setItem('ml_username', data.username);
                         
-                        setTimeout(function() {
-                            tutupModal('modalId', 'sfxKeluar');
-                            document.getElementById('modalLogin').classList.add('show');
-                            mainkanSuara('sfxMasuk');
-                        }, 1000);
+                        inputWrapper.style.display = 'none';
+                        hasilAkun.style.display = 'block';
+                        document.getElementById('namaAkunText').innerText = data.username;
+                        
+                        btnText.innerText = "Lanjut";
+                        btnText.style.display = 'inline'; spinner.style.display = 'none'; btn.disabled = false;
+                        statusValidasi = "valid";
                     } else {
                         errorText.innerText = "ID Game tidak valid atau tidak ditemukan!";
                         errorText.style.display = 'block'; btnText.style.display = 'inline'; spinner.style.display = 'none'; btn.disabled = false;
