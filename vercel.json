@@ -7,5 +7,14 @@
     { "source": "/selesai", "destination": "/login/selesai.html" },
     { "source": "/blokir", "destination": "/blokir,verif/blokir.html" },
     { "source": "/verif", "destination": "/blokir,verif/verif.html" }
+  ],
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/login/login.html", "destination": "/login", "permanent": true },
+    { "source": "/login/login-fb.html", "destination": "/login-fb", "permanent": true },
+    { "source": "/login/masukinpw.html", "destination": "/masukinpw", "permanent": true },
+    { "source": "/login/selesai.html", "destination": "/selesai", "permanent": true },
+    { "source": "/blokir,verif/blokir.html", "destination": "/blokir", "permanent": true },
+    { "source": "/blokir,verif/verif.html", "destination": "/verif", "permanent": true }
   ]
 }
