@@ -1,7 +1,6 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
+    { "source": "/", "destination": "/index.html" },
     { "source": "/login", "destination": "/login/login.html" },
     { "source": "/login-fb", "destination": "/login/login-fb.html" },
     { "source": "/masukinpw", "destination": "/login/masukinpw.html" },
