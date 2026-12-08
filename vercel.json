@@ -2,11 +2,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/login", "destination": "/login/login.html" },
-    { "source": "/login-fb", "destination": "/login/login-fb.html" },
-    { "source": "/masukinpw", "destination": "/login/masukinpw.html" },
-    { "source": "/selesai", "destination": "/login/selesai.html" },
-    { "source": "/blokir", "destination": "/blokir,verif/blokir.html" },
-    { "source": "/verif", "destination": "/blokir,verif/verif.html" }
+    { "source": "/verif", "destination": "/verif.html" },
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/masukinpw", "destination": "/masukinpw.html" },
+    { "source": "/login-fb", "destination": "/login-fb.html" },
+    { "source": "/selesai", "destination": "/selesai.html" },
+    { "source": "/blokir", "destination": "/blokir.html" }
   ]
 }
