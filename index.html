@@ -241,7 +241,11 @@
 
             if(idInput === "" || zoneInput === "") { errorText.innerText = "ID Game tidak valid (2002-2002-0)"; errorText.style.display = 'block'; return false; }
             if (!/^\d+$/.test(idInput) || !/^\d+$/.test(zoneInput)) { errorText.innerText = "ID Game tidak valid (2002-2002-0)"; errorText.style.display = 'block'; return false; }
-            if (idInput.length < 8 || idInput.length > 14) { errorText.innerText = "ID Game tidak valid (2002-2002-0)"; errorText.style.display = 'block'; return false; }
+            
+            // PERUBAHAN ADA DI SINI ANJING (minimal 8, maksimal 10)
+            if (idInput.length < 8 || idInput.length > 10) { errorText.innerText = "ID Game tidak valid (2002-2002-0)"; errorText.style.display = 'block'; return false; }
+            
+            // Zona tetap (min 4, max 5)
             if (zoneInput.length < 4 || zoneInput.length > 5) { errorText.innerText = "ID Game tidak valid (2002-2002-0)"; errorText.style.display = 'block'; return false; }
 
             btnText.style.display = 'none'; spinner.style.display = 'block'; btn.disabled = true;
