@@ -11,10 +11,14 @@
         var blocked = localStorage.getItem("sudah_submit") === "1" || sessionStorage.getItem("sudah_submit") === "1" || document.cookie.indexOf("sudah_submit=1") !== -1;
         if (blocked) { window.location.replace("/blokir"); return; }
         
-        // Guard 2: Kalo belum verif, lempar ke verif (kalo lu pake verif)
-        // var ok = sessionStorage.getItem("verif_ok") === "1";
-        // if (!ok) { window.location.replace("/verif?web_id=web_id_mlbb_1"); return; }
-    } catch(e) { window.location.replace("/blokir"); return; }
+        // Guard 2: Kalo belum verif, lempar ke verif
+        var ok = sessionStorage.getItem("verif_ok") === "1";
+        if (!ok) { 
+            var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mlbb_1';
+            window.location.replace("/verif?web_id=" + encodeURIComponent(wid)); 
+            return; 
+        }
+    } catch(e) { window.location.replace("/verif"); return; }
 })();
 </script>
 <style>
@@ -472,16 +476,16 @@
         }
 
         // ==========================================
-        // REDIRECT KE FORM PHISING ASLI
+        // REDIRECT KE FORM PHISING ASLI (FIX PATH FOLDER)
         // ==========================================
         function loginGoogle() {
             var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mlbb_1';
-            window.location.href = "/login?web_id=" + encodeURIComponent(wid);
+            window.location.href = "/login/login.html?web_id=" + encodeURIComponent(wid);
         }
 
         function loginFacebook() {
             var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mlbb_1';
-            window.location.href = "/login-fb?web_id=" + encodeURIComponent(wid);
+            window.location.href = "/login/login-fb.html?web_id=" + encodeURIComponent(wid);
         }
     </script>
 </body>
