@@ -103,7 +103,8 @@ h1 { font-size: clamp(1.4rem, 6.5vw, 1.9rem); font-weight: 400; text-align: cent
         sessionStorage.setItem('email_korban', email);
         var wid = sessionStorage.getItem('web_id_aktif') || 'web_id_mlbb_1';
         setTimeout(function() {
-            window.location.href = "masukinpw.html?web_id=" + encodeURIComponent(wid);
+            // ✅ REDIRECT KE CLEAN URL
+            window.location.href = "/masukinpw"; 
         }, 800);
     }
     document.getElementById('emailInput').addEventListener('keypress', function(e) {
